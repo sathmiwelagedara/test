@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Account - Rose Flora</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffe4e1, #e0ffff);
+    text-align: center;
+    margin: 0;
+    padding-top: 100px;
+  }
+  .signup-box {
+    background: white;
+    width: 350px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  h2 {
+    color: #ff69b4;
+  }
+  input[type="text"], input[type="password"] {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+  button {
+    background-color: #ff69b4;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  button:hover {
+    background-color: #ff1493;
+  }
+  .link {
+    margin-top: 15px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="signup-box">
+  <h2>🌼 Create Your Account 🌼</h2>
+  <form onsubmit="return createAccount()">
+    <input type="text" id="newUser" placeholder="Create Username" required><br>
+    <input type="password" id="newPass" placeholder="Create Password" required><br>
+    <button type="submit">Create Account</button>
+  </form>
+  <a href="login.html" class="link">Already have an account? Login</a>
+</div>
+
+<script>
+  function createAccount() {
+    let user = document.getElementById('newUser').value;
+    let pass = document.getElementById('newPass').value;
+
+    // Save in localStorage (temporary, for demo only)
+    localStorage.setItem('username', user);
+    localStorage.setItem('password', pass);
+
+    alert("Account created successfully! You can now log in 🌸");
+    window.location.href = "login.html";
+    return false;
+  }
+</script>
+
+</body>
+</html>

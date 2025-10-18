@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Flora Business</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #ffe4e1, #e0ffff);
+      color: #333;
+    }
+    header {
+      background: #ff69b4;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+	h1 {
+      text-align: center;
+    }
+	p {
+      text-align: center;
+    }
+    nav {
+      background: #ffb6c1;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+    .container {
+      padding: 20px;
+    }
+    .category, .bouquet {
+      background: white;
+      padding: 15px;
+      margin: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: inline-block;
+      width: 250px;
+      text-align: center;
+    }
+    .category img, .bouquet img {
+      width: 100%;
+      height: 180px;
+      border-radius: 10px;
+    }
+    .whatsapp-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #25d366;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .whatsapp-btn:hover {
+      background: #20b954;
+    }
+    footer {
+      background: #ff69b4;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+	table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+	}
+    th, td {
+		border: 0px solid black;
+        padding: 10px;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<header>🌸 Welcome to Rose Flora Pvt (Ltd) 🌸</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#categories">Flower Categories</a>
+  <a href="#bouquets">Bouquets</a>
+  <a href="#prices">Prices</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="home">
+  <h1>Fresh Flowers, Fresh Smiles 🌹</h1>
+  <p>We bring you the most beautiful flowers and bouquets to brighten your special moments.</p>
+</div>
+
+<nav> <b> Flower Categories </b> </nav>
+
+<div class="container" id="categories" align="center">
+  <div class="category">
+    <img src="./red rose1.jpg" alt="Roses">
+    <h3>Roses</h3>
+  </div>
+  <div class="category">
+    <img src="./lili.jpg" alt="Lilies">
+    <h3>Lilies</h3>
+  </div>
+  <div class="category">
+    <img src="./tulip.jpg" alt="Tulips">
+    <h3>Tulips</h3>
+  </div>
+  <div class="category">
+    <img src="./carnation1.webp" alt="Carnation">
+    <h3>Carnation</h3>
+  </div>
+  <div class="category">
+    <img src="./lotus1.jpg" alt="Lotus">
+    <h3>Lotus</h3>
+  </div>
+  <div class="category">
+    <img src="./Orchids1.jpg" alt="Orchids">
+    <h3>Orchids </h3>
+  </div>
+  <div class="category">
+    <img src="./Sunflower1.jpg" alt="Sunflower">
+    <h3>Sunflower </h3>
+  </div>
+  <div class="category">
+    <img src="./daisies.webp" alt="Daisies">
+    <h3>Daisies  </h3>
+  </div>
+</div>
+
+<nav> <b> Bouquets </b> </nav>
+6
+<div class="container" id="bouquets" align="center">
+  <div class="bouquet">
+    <img src="./Red Rose Bouquet.webp" alt="Red Rose Bouquet">
+    <h3>Red Rose Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Red%20Rose%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./Yellow Rose Bouquet.jpg" alt="Yellow Rose Bouquet">
+    <h3>Yellow Rose Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Yellow%20Rose%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./Blue Rose Bouquet.jpg" alt="Blue Rose Bouquet">
+    <h3>Blue Rose Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Blue%20Rose%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./White Rose Bouquet.jpeg" alt="White Rose Bouquet">
+    <h3>White Rose Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20White%20Rose%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./Lotus Bouquet.jpg" alt="Lotus Bouquet">
+    <h3>Lotus Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Lotus%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./Sunflower Bouquet.AVIF" alt="Sunflower Bouquet">
+    <h3>Sunflower Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Sunflower%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./Orchids Bouquet.webp" alt="Orchids Bouquet">
+    <h3>Orchids Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Orchids%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./Carnation Bouquet.jpg" alt="Carnation Bouquet">
+    <h3>Carnation Bouquet</h3>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Carnation%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./mix1.AVIF" alt="Mixed Flower Bouquet 01">
+    <h3>Mixed Flower Bouquet 01</h3>
+    <p>Mix of lilies, tulips, and roses.</p>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Mix%20of%20lilies,%20tulips,%20and%20roses%20Flower%20Bouquet.">Order via WhatsApp</a>
+  </div>
+   <div class="bouquet">
+    <img src="./Mixed Color Rose Bouquet.webp" alt="Mixed Flower Bouquet 02">
+    <h3>Mixed Flower Bouquet 02</h3>
+    <p>Mix of 5 colors roses.</p>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Mix%20of%205%20colors%20roses%20Bouquet.">Order via WhatsApp</a>
+  </div>
+   <div class="bouquet">
+    <img src="./mix3.webp" alt="Mixed Flower Bouquet 03">
+    <h3>Mixed Flower Bouquet 03</h3>
+    <p>Mix of roses, daisies, carnations.</p>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Mix%20of%20roses,%20daisies,%20carnations%20Flower%20Bouquet.">Order via WhatsApp</a>
+  </div>
+  <div class="bouquet">
+    <img src="./mix4.1652" alt="Mixed Flower Bouquet 04">
+    <h3>Mixed Flower Bouquet 04</h3>
+    <p>Mix of orchids,anthuriums,carnations.</p>
+    <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20want%20to%20buy%20the%20Mix%20of%20orchids,%20anthuriums,%20carnations%20Bouquet.">Order via WhatsApp</a>
+  </div>
+</div>
+
+<nav> <b> Price List </b> </nav>
+
+<div class="container" id="prices">
+  <table>
+    <tr>
+        <th>Rose Bouquet Prices</th>
+        <th>Single Flowers Bouquet Prices</th>
+        <th>Mixed Flower Bouquet Prices</th>
+    </tr>
+    <tr>
+        <td>Red Rose Bouquet: Rs. 2000</td>
+        <td>Lotus Bouquet: Rs. 2000</td>
+        <td>Mixed Flower Bouquet 01: Rs. 3000</td>
+    </tr>
+    <tr>
+        <td>Yellow Rose Bouquet: Rs. 2500</td>
+        <td>Sunflower Bouquet: Rs.2000</td>
+        <td>Mixed Flower Bouquet 02: Rs. 3500</td>
+    </tr>
+    <tr>
+        <td>Blue Rose Bouquet: Rs. 2500</td>
+        <td>Orchids Bouquet: Rs. 2500</td>
+        <td>Mixed Flower Bouquet 03: Rs. 4000</td>
+    </tr>
+	<tr>
+        <td>Blue Rose Bouquet: Rs. 2500</td>
+        <td>Carnation Bouquet: Rs. 2500</td>
+        <td>Mixed Flower Bouquet 04: Rs. 3500</td>
+    </tr>
+</table>
+</div>
+
+<nav> <b> Contact Us </b> </nav>
+
+<div class="container" id="contact" align="center">
+  <p>Click below to chat with us directly on WhatsApp 👇</p>
+  <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi!%20I%20am%20interested%20in%20your%20flowers.">Chat on WhatsApp</a>
+</div>
+
+<footer>
+  <p>🌼 © 2025 Rose Flora Pvt (Ltd) 🌼</p>
+</footer>
+
+</body>
+</html>

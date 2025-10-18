@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Bloom & Co.</title>
+  <style>
+    /* Simple modern styling */
+    :root {
+      --bg: #fff9f6;
+      --card: #ffffff;
+      --accent: #c94a7b; /* rose-pink */
+      --muted: #7a7a7a;
+      --radius: 12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #fff9f6 0%, #f8f3f1 100%);
+      padding: 32px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(120, 80, 90, 0.08);
+      padding: 28px;
+    }
+
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom: 18px;
+    }
+    .logo {
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      background: linear-gradient(135deg,#fce7f1,#ffdfe9);
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color:var(--accent);
+      box-shadow: 0 6px 12px rgba(201,74,123,0.08);
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+    p.lead {
+      margin: 6px 0 18px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #333;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .input {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:#faf7f7;
+      border:1px solid #f0e6e9;
+      padding:10px 12px;
+      border-radius:10px;
+    }
+
+    .input input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      width:100%;
+    }
+
+    .actions {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top: 6px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(201,74,123,0.14);
+    }
+
+    .btn[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .msg {
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .msg.error { background: #fff0f2; color: #b0003a; border:1px solid rgba(176,0,58,0.06); }
+    .msg.success { background: #f3fff6; color: #1b6a3a; border:1px solid rgba(27,106,58,0.06); }
+
+    @media (max-width:420px){
+      body { padding: 18px; }
+      .login-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card" aria-labelledby="login-title">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">B</div>
+      <div>
+        <h1 id="login-title">Bloom & Co. — Seller Login</h1>
+        <p class="lead">Sign in to manage your flowers, orders and deliveries.</p>
+      </div>
+    </div>
+
+    <div id="messageArea" aria-live="polite"></div>
+
+    <form id="loginForm" novalidate>
+      <div>
+        <label for="email">Email</label>
+        <div class="input">
+          <input id="email" name="email" type="email" inputmode="email" placeholder="you@flowershop.com" required autocomplete="email" />
+        </div>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <div class="input">
+          <input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" minlength="6" />
+          <button type="button" id="togglePwd" aria-label="Show password" title="Show password" style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--muted)">Show</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+          <input id="remember" name="remember" type="checkbox" style="transform:scale(1.05)" />
+          Keep me signed in
+        </label>
+
+        <a class="link" href="/forgot-password">Forgot?</a>
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <button class="btn" id="submitBtn" type="submit">Sign in</button>
+        <div class="hint">or <a class="link" href="/signup">Create account</a></div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Client-side behavior + example fetch to backend
+    const form = document.getElementById('loginForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const messageArea = document.getElementById('messageArea');
+    const toggle = document.getElementById('togglePwd');
+    const pwd = document.getElementById('password');
+
+    toggle.addEventListener('click', () => {
+      const isPwd = pwd.type === 'password';
+      pwd.type = isPwd ? 'text' : 'password';
+      toggle.textContent = isPwd ? 'Hide' : 'Show';
+      toggle.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+    });
+
+    function showMessage(text, type='error') {
+      messageArea.innerHTML = '<div class="msg ' + (type==='success' ? 'success' : 'error') + '">' + text + '</div>';
+    }
+
+    function clearMessage() { messageArea.innerHTML = ''; }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessage();
+
+      const email = form.email.value.trim();
+      const password = form.password.value;
+
+      // Basic validation
+      if (!email) return showMessage('Please enter your email.');
+      if (!password || password.length < 6) return showMessage('Password must be at least 6 characters.');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in…';
+
+      try {
+        // EXAMPLE: send credentials to your backend.
+        // Replace '/login' with your real login endpoint.
+        // Expect JSON response like: { success: true, message: "OK", token: "..." }
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, remember: form.remember.checked })
+        });
+
+        // handle non-JSON or server errors
+        if (!res.ok) {
+          // read text or json for better error message
+          const errText = await res.text();
+          throw new Error(errText || 'Login failed (server error).');
+        }
+
+        const data = await res.json();
+
+        if (data.success) {
+          showMessage(data.message || 'Login successful — redirecting...', 'success');
+
+          // Example: store token (if provided) and redirect
+          if (data.token) {
+            // IMPORTANT: for production, set HttpOnly cookie from server. Storing tokens in localStorage has risks.
+            localStorage.setItem('authToken', data.token);
+          }
+
+          // Redirect to seller dashboard (change path as needed)
+          setTimeout(() => { window.location.href = data.redirect || '/dashboard'; }, 700);
+        } else {
+          showMessage(data.message || 'Invalid credentials. Please try again.');
+        }
+      } catch (err) {
+        // Network or parsing error
+        showMessage(err.message || 'Unable to reach server. Please try again later.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign in';
+      }
+    });
+  </script>
+</body>
+</html>

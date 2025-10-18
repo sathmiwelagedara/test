@@ -1,0 +1,7 @@
+Open http://localhost/roseflora/admin/login.php to login and add bouquets/categories.
+
+Username: admin
+
+Password: StrongPassword123
+
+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

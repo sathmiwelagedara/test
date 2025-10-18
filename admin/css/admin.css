@@ -1,0 +1,31 @@
+body {
+    background-color: #f8f9fa;
+    font-family: "Poppins", sans-serif;
+}
+.nav-link {
+    color: #198754;
+    font-weight: 500;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+.nav-link:hover {
+    background-color: #198754;
+    color: white;
+    border-radius: 5px;
+    padding-left: 10px;
+}
+.login-bg {
+    background: linear-gradient(120deg, #e8f5e9, #c8e6c9);
+}
+.login-card {
+    width: 350px;
+    background-color: white;
+    border-radius: 15px;
+}
+.card {
+    border-radius: 15px;
+}
+.card-body h4 {
+    font-size: 2rem;
+    font-weight: 600;
+}
