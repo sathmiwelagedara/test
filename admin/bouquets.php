@@ -1,6 +1,7 @@
 <?php
 require_once 'includes/auth_check.php';
 require_once 'includes/db.php';
+require_once 'includes/init_db.php';
 
 // Fetch categories for dropdown
 $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
