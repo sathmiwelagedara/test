@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../admin/includes/db.php';
+require_once __DIR__ . '/../admin/includes/init_db.php';
+
 $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
 $bouquets = $pdo->query("SELECT * FROM bouquets")->fetchAll();
 ?>
@@ -49,7 +51,7 @@ $bouquets = $pdo->query("SELECT * FROM bouquets")->fetchAll();
 <div class="container" id="categories" align="center">
   <?php foreach ($categories as $cat): ?>
     <div class="category">
-      <img src="../public/images/default.jpg" alt="<?php echo htmlspecialchars($cat['name']); ?>">
+      <img src="images/default.jpg" alt="<?php echo htmlspecialchars($cat['name']); ?>">
       <h3><?php echo htmlspecialchars($cat['name']); ?></h3>
     </div>
   <?php endforeach; ?>
@@ -60,11 +62,11 @@ $bouquets = $pdo->query("SELECT * FROM bouquets")->fetchAll();
 <div class="container" id="bouquets" align="center">
   <?php foreach ($bouquets as $b): ?>
     <div class="bouquet">
-      <img src="../public/images/<?php echo htmlspecialchars($b['image'] ?: 'default.jpg'); ?>" alt="<?php echo htmlspecialchars($b['name']); ?>">
-      <h3><?php echo htmlspecialchars($b['name']); ?></h3>
+      <img src="images/<?php echo htmlspecialchars($b['image'] ?: 'default.jpg'); ?>" alt="<?php echo htmlspecialchars($b['title'] ?: $b['name']); ?>">
+      <h3><?php echo htmlspecialchars($b['title'] ?: $b['name']); ?></h3>
       <p><?php echo htmlspecialchars($b['description']); ?></p>
       <p><b>Rs. <?php echo number_format($b['price'], 2); ?></b></p>
-      <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi! I want to buy the <?php echo urlencode($b['name']); ?>">Order via WhatsApp</a>
+      <a class="whatsapp-btn" href="https://wa.me/94767317636?text=Hi! I want to buy the <?php echo urlencode($b['title'] ?: $b['name']); ?>">Order via WhatsApp</a>
     </div>
   <?php endforeach; ?>
 </div>
